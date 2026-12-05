@@ -1363,10 +1363,10 @@ class GPGTestCase(unittest.TestCase):
                     if edata.status:
                         # pypy-2.7 behaves differently ...
                         if is_pypy27():
-                            message = 'permission denied'
+                            self.assertIn('permission denied', edata.status)
                         else:
                             message = '%s (%s)' % (message, badout)
-                        self.assertIn(edata.status, message)
+                            self.assertIn(edata.status, message)
             finally:
                 os.chmod(encfname, 0o700)
                 os.remove(encfname)
