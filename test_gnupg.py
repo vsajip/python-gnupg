@@ -1299,6 +1299,12 @@ class GPGTestCase(unittest.TestCase):
     @skipIf(os.name == 'nt', 'Test not suitable for Windows')
     def test_invalid_outputs(self):
         "Test encrypting to invalid output files"
+
+        def is_pypy27():
+            if sys.version_info[:2] != (2, 7):
+                return False
+            return '__pypy__' in sys.builtin_module_names
+
         encfno, encfname = tempfile.mkstemp(prefix='pygpg-test-')
         os.close(encfno)
         os.chmod(encfname, 0o400)
@@ -1355,7 +1361,11 @@ class GPGTestCase(unittest.TestCase):
                     # on GnuPG 1.4, you sometimes don't get any FAILURE messages, in
                     # which case status will not be set
                     if edata.status:
-                        message = '%s (%s)' % (message, badout)
+                        # pypy-2.7 behaves differently ...
+                        if is_pypy27():
+                            message = 'permission denied'
+                        else:
+                            message = '%s (%s)' % (message, badout)
                         self.assertIn(edata.status, message)
             finally:
                 os.chmod(encfname, 0o700)
