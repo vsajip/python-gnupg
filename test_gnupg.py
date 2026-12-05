@@ -1363,7 +1363,7 @@ class GPGTestCase(unittest.TestCase):
                     if edata.status:
                         # pypy-2.7 behaves differently on Ubuntu ...
                         if is_pypy27() and sys.platform.startswith('linux'):
-                            self.assertIn('permission denied', edata.status)
+                            self.assertIn('Not a directory', edata.status)
                         else:
                             message = '%s (%s)' % (message, badout)
                             self.assertIn(edata.status, message)
