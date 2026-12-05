@@ -1361,8 +1361,8 @@ class GPGTestCase(unittest.TestCase):
                     # on GnuPG 1.4, you sometimes don't get any FAILURE messages, in
                     # which case status will not be set
                     if edata.status:
-                        # pypy-2.7 behaves differently ...
-                        if is_pypy27():
+                        # pypy-2.7 behaves differently on Ubuntu ...
+                        if is_pypy27() and sys.platform.startswith('linux'):
                             self.assertIn('permission denied', edata.status)
                         else:
                             message = '%s (%s)' % (message, badout)
