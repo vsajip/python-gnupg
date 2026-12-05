@@ -77,6 +77,9 @@ Change log
 
 Released: Not yet
 
+* Fix #276: modify get_recipients_file to work under non-English locales.
+
+
 0.5.7
 -----
 
