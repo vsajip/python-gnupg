@@ -77,6 +77,8 @@ jobs:
       env:
         NO_EXTERNAL_TESTS: 1
     - name: Upload coverage to Codecov
+      # Get a failure where unittest works, but coverage test fails for this combo
+      if: ${{ matrix.python-version != 'pypy-2.7' || matrix.os != 'ubuntu-latest' }}
       uses: codecov/codecov-action@v7
       with:
         flags: unittests
