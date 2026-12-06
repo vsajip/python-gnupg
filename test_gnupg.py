@@ -1301,7 +1301,7 @@ class GPGTestCase(unittest.TestCase):
         "Test encrypting to invalid output files"
         encfno, encfname = tempfile.mkstemp(prefix='pygpg-test-')
         os.close(encfno)
-        os.chmod(encfname, 0o400)
+        os.chmod(encfname, 0o400)  # mark as read-only
         cases = (
             ('/dev/null/foo', 'encrypt: not a directory'),
             (encfname, 'encrypt: permission denied'),

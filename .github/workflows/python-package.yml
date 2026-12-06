@@ -61,6 +61,8 @@ jobs:
       run: |
         cat test_gnupg.log
     - name: Test with coverage
+      # Get a failure where unittest works, but coverage test fails for this combo
+      if: ${{ matrix.python_version != 'pypy-2.7' || matrix.os != 'ubuntu-latest' }}
       run: |
         pip install coverage
         coverage run --branch test_gnupg.py
