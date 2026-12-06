@@ -60,6 +60,13 @@ jobs:
       if: ${{ failure() }}
       run: |
         cat test_gnupg.log
+
+    - name: Debug matrix values
+      run: |
+        echo "python_version=${{ matrix.python_version }}"
+        echo "os=${{ matrix.os }}"
+        echo "skip condition=${{ matrix.python_version == 'pypy-2.7' && matrix.os == 'ubuntu-latest' }}"
+
     - name: Test with coverage
       # Get a failure where unittest works, but coverage test fails for this combo
       if: ${{ matrix.python_version != 'pypy-2.7' || matrix.os != 'ubuntu-latest' }}
