@@ -61,11 +61,11 @@ jobs:
       run: |
         cat test_gnupg.log
 
-    - name: Debug matrix values
-      run: |
-        echo "python_version=${{ matrix.python-version }}"
-        echo "os=${{ matrix.os }}"
-        echo "skip condition=${{ matrix.python_version == 'pypy-2.7' && matrix.os == 'ubuntu-latest' }}"
+    #- name: Debug matrix values
+      #run: |
+        #echo "python_version=${{ matrix.python-version }}"
+        #echo "os=${{ matrix.os }}"
+        #echo "skip condition=${{ matrix.python_version == 'pypy-2.7' && matrix.os == 'ubuntu-latest' }}"
 
     - name: Test with coverage
       # Get a failure where unittest works, but coverage test fails for this combo
@@ -81,5 +81,6 @@ jobs:
       if: ${{ matrix.python-version != 'pypy-2.7' || matrix.os != 'ubuntu-latest' }}
       uses: codecov/codecov-action@v7
       with:
+        token: ${{ secrets.CODECOV_TOKEN }}
         flags: unittests
         files: coverage.xml
